@@ -1,0 +1,5 @@
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+# Keep the model inherited from your Codex session to avoid invalid model IDs.
+# Subagents inherit the parent sandbox/approval policy; this file is NOT a security boundary.
