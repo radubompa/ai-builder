@@ -6,7 +6,7 @@ Read `docs/REPO_SCOPE.md` before proposing or editing code. This file defines th
 - Products: AI Marketplace (commercial private code), AI Builder (open-source, self-hostable), and public interoperability contracts.
 - Product goal: creators build, test, version, review and publish AI harnesses, agent skills, MCP components and tools; users can discover, purchase and install compatible versions.
 - The first milestone is validation and one real end-to-end vertical slice. Avoid unnecessary frameworks and infrastructure.
-- Tech choices such as .NET, Next.js, PostgreSQL and MCP SDKs are PROPOSALS until recorded in an approved ADR.
+- The approved stack is Java 21+ with Spring Boot and Maven for the backend, Angular with TypeScript for the frontend, and PostgreSQL for persistence. Use JUnit 5 and Mockito for Java testing and Angular testing tools for frontend testing. See [ADR 0001](docs/adr/0001-builder-technology-stack.md). Other technology choices, including MCP SDKs, are proposals until recorded in an approved ADR.
 
 ## Source of truth
 1. Business scope: `docs/REPO_SCOPE.md`, accepted product backlog and ADRs in `docs/adr/`.
