@@ -1,0 +1,5 @@
+/ai-builder-api/target/
+/ai-builder-web/.angular/
+/ai-builder-web/dist/
+/ai-builder-web/node_modules/
+/ai-builder-web/coverage/

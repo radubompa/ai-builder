@@ -1,0 +1,112 @@
+<header class="site-header">
+  <div class="shell brand"><span class="brand-mark" aria-hidden="true">▦</span> AI Builder</div>
+</header>
+
+<main class="shell workspace">
+  <header class="intro">
+    <h1>Component catalog</h1>
+    <p>Browse and register skills, MCP servers, and harnesses.</p>
+  </header>
+
+  <div class="workspace-grid">
+    <section class="panel catalog-panel" aria-labelledby="catalog-heading" [attr.aria-busy]="state() === 'loading'">
+      <header class="panel-header">
+        <h2 id="catalog-heading">Components</h2>
+        @if (state() === 'ready') {
+          <span class="count">{{ manifests().length }}</span>
+        }
+      </header>
+      @switch (state()) {
+        @case ('loading') {
+          <p class="notice" role="status">Loading components…</p>
+        }
+        @case ('error') {
+          <div class="notice">
+            <p role="alert">Could not load the component catalog.</p>
+            <button type="button" class="secondary" [disabled]="saving()" (click)="load()">Try again</button>
+          </div>
+        }
+        @case ('ready') {
+          @for (manifest of manifests(); track manifest.id) {
+            <article class="component">
+              <div class="component-heading">
+                <h3>{{ manifest.name }}</h3>
+                <span class="type">{{ typeLabels[manifest.type] }}</span>
+              </div>
+              <p class="version">{{ manifest.version }}</p>
+              <p class="description">{{ manifest.description }}</p>
+            </article>
+          } @empty {
+            <p class="notice">No components yet. Use the form to add your first component.</p>
+          }
+        }
+      }
+    </section>
+
+    <section class="panel form-panel" aria-labelledby="form-heading">
+      <header class="panel-header">
+        <h2 id="form-heading">Add a component</h2>
+      </header>
+      <form [formGroup]="form" (ngSubmit)="create()" novalidate>
+        <fieldset [disabled]="saving()">
+          <div class="form-field">
+            <label for="component-id">Component ID</label>
+            <input id="component-id" formControlName="id" maxlength="64" required
+              aria-describedby="id-hint id-error" [attr.aria-invalid]="!!fieldMessage('id')"
+              (input)="clearFieldError('id')" />
+            <small id="id-hint">Use lowercase letters, digits and hyphens.</small>
+            <small id="id-error" class="field-error">{{ fieldMessage('id') }}</small>
+          </div>
+
+          <div class="form-field">
+            <label for="component-name">Name</label>
+            <input id="component-name" formControlName="name" maxlength="120" required
+              aria-describedby="name-error" [attr.aria-invalid]="!!fieldMessage('name')"
+              (input)="clearFieldError('name')" />
+            <small id="name-error" class="field-error">{{ fieldMessage('name') }}</small>
+          </div>
+
+          <div class="form-pair">
+            <div class="form-field">
+              <label for="component-version">Version</label>
+              <input id="component-version" formControlName="version" maxlength="64" required
+                aria-describedby="version-error" [attr.aria-invalid]="!!fieldMessage('version')"
+                (input)="clearFieldError('version')" />
+              <small id="version-error" class="field-error">{{ fieldMessage('version') }}</small>
+            </div>
+
+            <div class="form-field">
+              <label for="component-type">Type</label>
+              <select id="component-type" formControlName="type" required
+                aria-describedby="type-error" [attr.aria-invalid]="!!fieldMessage('type')"
+                (change)="clearFieldError('type')">
+                @for (type of types; track type) {
+                  <option [value]="type">{{ typeLabels[type] }}</option>
+                }
+              </select>
+              <small id="type-error" class="field-error">{{ fieldMessage('type') }}</small>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="component-description">Description</label>
+            <textarea id="component-description" formControlName="description" rows="3" maxlength="1000" required
+              aria-describedby="description-error" [attr.aria-invalid]="!!fieldMessage('description')"
+              (input)="clearFieldError('description')"></textarea>
+            <small id="description-error" class="field-error">{{ fieldMessage('description') }}</small>
+          </div>
+        </fieldset>
+
+        @if (saveError()) {
+          <p class="feedback field-error" role="alert">{{ saveError() }}</p>
+        }
+        @if (savedMessage()) {
+          <p class="feedback success" role="status">{{ savedMessage() }}</p>
+        }
+        <button type="submit" [disabled]="saving() || state() === 'loading'">
+          {{ saving() ? 'Adding component…' : 'Add component' }}
+        </button>
+      </form>
+    </section>
+  </div>
+</main>

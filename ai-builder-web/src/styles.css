@@ -1,0 +1,13 @@
+:root {
+  color: #172823;
+  background: #f4f7f5;
+  --muted: #465e55;
+  --border: #d7e1dc;
+  --accent: #205e50;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 17rem; }
+button, input, select, textarea { font: inherit; }
