@@ -1,5 +1,10 @@
 [agents]
 enabled = true
 max_concurrent_threads_per_session = 3
-# Keep the model inherited from your Codex session to avoid invalid model IDs.
-# Subagents inherit the parent sandbox/approval policy; this file is NOT a security boundary.
+
+# Codex CLI is the independent code reviewer in the OpenCode-led workflow.
+# OpenCode's `orchestrator` primary agent owns planning, delegation and
+# implementation coordination. Do not configure Codex as the primary
+# orchestrator; Codex must not plan, delegate or edit files in this workflow.
+# Subagents inherit the parent sandbox/approval policy; this file is NOT a
+# security boundary.
